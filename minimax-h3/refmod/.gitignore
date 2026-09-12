@@ -1,0 +1,12 @@
+# local machine settings and generated media
+config.json
+batch/jobs.json
+results/*
+!results/.gitkeep
+refs/**/*.png
+refs/**/*.jpg
+refs/**/*.jpeg
+refs/**/*.webp
+*.safetensors
+*.mp4
+__pycache__/

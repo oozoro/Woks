@@ -1,0 +1,59 @@
+{
+  "_comment": "copy to config.json (git-ignored) and edit. Paths are on the Windows ComfyUI machine.",
+  "comfy": {
+    "url": "http://127.0.0.1:8188",
+    "output_dir": "C:/ComfyUI/output",
+    "gpu_index": 0
+  },
+  "models": {
+    "_comment": "filenames as they appear in the ComfyUI dropdowns (Comfy-Org/MiniMax-H3 names). int8_convrot = current setup.",
+    "dit": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+    "clip": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+    "video_vae": "minimax_h3_video_vae_fp16.safetensors",
+    "audio_vae": "minimax_h3_audio_vae_fp32.safetensors",
+    "singularity_dit": "REPLACE_WITH_Minimax-h3_Singularity_pruned_int8_filename.safetensors"
+  },
+  "generation": {
+    "_comment": "864x480 = 0.4MP 16:9 preset of the official template. 124 frames = ~5 s @24fps. Do not raise on 12 GB.",
+    "width": 864,
+    "height": 480,
+    "length": 124,
+    "steps": 20,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "seed": 20260912,
+    "timeout_sec": 1800
+  },
+  "character": {
+    "_comment": "ref_images: 4-6 files of ONE character, full body + face close-up mixed. Local paths; they are uploaded to ComfyUI input/.",
+    "name": "character01",
+    "refmod_subfolder": "minimax-h3/refmod",
+    "ref_images": [
+      "refs/character01/full_01.png",
+      "refs/character01/full_02.png",
+      "refs/character01/face_01.png",
+      "refs/character01/face_02.png"
+    ],
+    "description": "character01 - full body x2, face close-up x2"
+  },
+  "refmod_creation": {
+    "_comment": "'Full Reference' = VAE encode only (weak compression, ~1 MB file). 'Compressed Reference' = pooled grid + refinement (small file, detail loss).",
+    "mode": "Full Reference",
+    "ref_resolution": 768,
+    "pool": 32,
+    "refine_steps": 500,
+    "max_tokens": 5120
+  },
+  "prompts": {
+    "_comment": "A uses <Picture n> (native). B uses Apply H3 RefMod: no tag needed, describe the subject in words. B2 (Text Encode) reports its own <Picture n> map.",
+    "A": "<Picture 1> is the same person as <Picture 2>, <Picture 3> and <Picture 4>. Medium shot, the person walks toward the camera along a quiet city street at dusk, turns slightly and smiles. Natural handheld camera, soft ambient street sound, no speech.",
+    "B": "Medium shot, the person walks toward the camera along a quiet city street at dusk, turns slightly and smiles. Natural handheld camera, soft ambient street sound, no speech.",
+    "B2": "<Picture 1> walks toward the camera along a quiet city street at dusk, medium shot, turns slightly and smiles. Natural handheld camera, soft ambient street sound, no speech."
+  },
+  "batch": {
+    "_comment": "allowed_hours: local-time window in which batch_run.py may start jobs (machine is switched off at night).",
+    "allowed_hours": [9, 22],
+    "jobs_file": "batch/jobs.json",
+    "out_prefix": "minimax-h3/refmod/batch"
+  }
+}

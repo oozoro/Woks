@@ -1,0 +1,14 @@
+[
+  {
+    "name": "c01_street_dusk",
+    "refmod": "minimax-h3/refmod/character01",
+    "prompt": "Medium shot, the person walks toward the camera along a quiet city street at dusk, turns slightly and smiles. Natural handheld camera, soft ambient street sound, no speech.",
+    "seed": 20260912
+  },
+  {
+    "name": "c01_cafe_laugh",
+    "refmod": "minimax-h3/refmod/character01",
+    "prompt": "Close-up, the person sits by a cafe window in warm morning light, laughs quietly and looks out of the window. Static camera, soft cafe ambience, no speech.",
+    "seed": 20260913
+  }
+]

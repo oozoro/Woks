@@ -1,0 +1,166 @@
+{
+  "3": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Video VAE"
+    },
+    "inputs": {
+      "vae_name": "__VIDEO_VAE__"
+    }
+  },
+  "10": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Ref image 1"
+    },
+    "inputs": {
+      "image": "__REF_IMAGE_0__",
+      "upload": "image"
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Ref image 2"
+    },
+    "inputs": {
+      "image": "__REF_IMAGE_1__",
+      "upload": "image"
+    }
+  },
+  "12": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Ref image 3"
+    },
+    "inputs": {
+      "image": "__REF_IMAGE_2__",
+      "upload": "image"
+    }
+  },
+  "13": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Ref image 4"
+    },
+    "inputs": {
+      "image": "__REF_IMAGE_3__",
+      "upload": "image"
+    }
+  },
+  "14": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Ref image 5"
+    },
+    "inputs": {
+      "image": "__REF_IMAGE_4__",
+      "upload": "image"
+    }
+  },
+  "15": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Ref image 6"
+    },
+    "inputs": {
+      "image": "__REF_IMAGE_5__",
+      "upload": "image"
+    }
+  },
+  "40": {
+    "class_type": "MiniMaxH3RefModExtract",
+    "_meta": {
+      "title": "Create H3 RefMod"
+    },
+    "inputs": {
+      "name": "__REFMOD_NAME__",
+      "mode": "__REFMOD_MODE__",
+      "concept_type": "character",
+      "background_retention": 0.0,
+      "vae": [
+        "3",
+        0
+      ],
+      "ref_resolution": "__REF_RESOLUTION__",
+      "pool_h": "__POOL__",
+      "pool_w": "__POOL__",
+      "latent_frames": 16,
+      "identity": "__REFINE_STEPS__",
+      "merge": false,
+      "motion_only": false,
+      "multiplier": 1,
+      "max_tokens": "__MAX_TOKENS__",
+      "extraction_preset": "manual",
+      "subfolder": "__REFMOD_SUBFOLDER__",
+      "description": "__REFMOD_DESCRIPTION__",
+      "save": false,
+      "budget_policy": "error",
+      "refs_image.ref_image_0": [
+        "10",
+        0
+      ],
+      "refs_image.ref_image_1": [
+        "11",
+        0
+      ],
+      "refs_image.ref_image_2": [
+        "12",
+        0
+      ],
+      "refs_image.ref_image_3": [
+        "13",
+        0
+      ],
+      "refs_image.ref_image_4": [
+        "14",
+        0
+      ],
+      "refs_image.ref_image_5": [
+        "15",
+        0
+      ]
+    }
+  },
+  "41": {
+    "class_type": "MiniMaxH3RefModSave",
+    "_meta": {
+      "title": "Save H3 RefMods"
+    },
+    "inputs": {
+      "mods": [
+        "40",
+        0
+      ],
+      "filename_prefix": "",
+      "subfolder": "__REFMOD_SUBFOLDER__"
+    }
+  },
+  "42": {
+    "class_type": "MiniMaxH3RefModInspect",
+    "_meta": {
+      "title": "Inspect H3 RefMod"
+    },
+    "inputs": {
+      "mods": [
+        "41",
+        0
+      ],
+      "index": 0,
+      "preview": "off",
+      "strength": 0.5
+    }
+  },
+  "43": {
+    "class_type": "PreviewAny",
+    "_meta": {
+      "title": "RefMod details"
+    },
+    "inputs": {
+      "source": [
+        "42",
+        0
+      ]
+    }
+  }
+}

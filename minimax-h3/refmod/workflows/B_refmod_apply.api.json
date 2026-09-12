@@ -1,0 +1,268 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model (H3 ref2va)"
+    },
+    "inputs": {
+      "unet_name": "__DIT_MODEL__",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP (Qwen3-VL minimax)"
+    },
+    "inputs": {
+      "clip_name": "__CLIP_MODEL__",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Video VAE"
+    },
+    "inputs": {
+      "vae_name": "__VIDEO_VAE__"
+    }
+  },
+  "4": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Audio VAE"
+    },
+    "inputs": {
+      "vae_name": "__AUDIO_VAE__"
+    }
+  },
+  "30": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "H3 Reference to Video (prompt only)"
+    },
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ],
+      "prompt": "__PROMPT__",
+      "width": "__WIDTH__",
+      "height": "__HEIGHT__",
+      "length": "__LENGTH__",
+      "ref_image_size": "match"
+    }
+  },
+  "31": {
+    "class_type": "MiniMaxH3RefModsLoader",
+    "_meta": {
+      "title": "Load H3 RefMods"
+    },
+    "inputs": {
+      "show_info": true,
+      "max_total_tokens": 0,
+      "mod_1": "__REFMOD__",
+      "strength_1": 1.0,
+      "copies_1": 1,
+      "mod_2": "(none)",
+      "strength_2": 1.0,
+      "copies_2": 1,
+      "mod_3": "(none)",
+      "strength_3": 1.0,
+      "copies_3": 1,
+      "mod_4": "(none)",
+      "strength_4": 1.0,
+      "copies_4": 1,
+      "mod_5": "(none)",
+      "strength_5": 1.0,
+      "copies_5": 1,
+      "mod_6": "(none)",
+      "strength_6": 1.0,
+      "copies_6": 1,
+      "mod_7": "(none)",
+      "strength_7": 1.0,
+      "copies_7": 1,
+      "mod_8": "(none)",
+      "strength_8": 1.0,
+      "copies_8": 1
+    }
+  },
+  "32": {
+    "class_type": "MiniMaxH3RefModApply",
+    "_meta": {
+      "title": "Apply H3 RefMod"
+    },
+    "inputs": {
+      "conditioning": [
+        "30",
+        0
+      ],
+      "mods": [
+        "31",
+        0
+      ],
+      "override": false,
+      "retention": 1.0,
+      "curve_direction": "constant",
+      "scramble_seed": -1,
+      "curve_shape": "linear",
+      "curve_value": 1.0,
+      "graph_preset": "(none)",
+      "scramble_mode": "shuffle",
+      "scramble_keep": 1,
+      "max_total_tokens": 0,
+      "save_preset_as": ""
+    }
+  },
+  "20": {
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Noise (fixed seed)"
+    },
+    "inputs": {
+      "noise_seed": "__SEED__"
+    }
+  },
+  "21": {
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Sampler"
+    },
+    "inputs": {
+      "sampler_name": "__SAMPLER__"
+    }
+  },
+  "22": {
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "Scheduler"
+    },
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "scheduler": "__SCHEDULER__",
+      "steps": "__STEPS__",
+      "denoise": 1.0
+    }
+  },
+  "23": {
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Guider"
+    },
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "conditioning": [
+        "32",
+        0
+      ]
+    }
+  },
+  "24": {
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Sample (video+audio latent)"
+    },
+    "inputs": {
+      "noise": [
+        "20",
+        0
+      ],
+      "guider": [
+        "23",
+        0
+      ],
+      "sampler": [
+        "21",
+        0
+      ],
+      "sigmas": [
+        "22",
+        0
+      ],
+      "latent_image": [
+        "30",
+        1
+      ]
+    }
+  },
+  "25": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "Decode video"
+    },
+    "inputs": {
+      "samples": [
+        "24",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "26": {
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "Decode audio"
+    },
+    "inputs": {
+      "samples": [
+        "24",
+        0
+      ],
+      "vae": [
+        "4",
+        0
+      ]
+    }
+  },
+  "27": {
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Mux 24fps"
+    },
+    "inputs": {
+      "images": [
+        "25",
+        0
+      ],
+      "fps": 24.0,
+      "audio": [
+        "26",
+        0
+      ]
+    }
+  },
+  "28": {
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save MP4"
+    },
+    "inputs": {
+      "video": [
+        "27",
+        0
+      ],
+      "filename_prefix": "__OUT_PREFIX__",
+      "format": "auto",
+      "format.codec": "auto"
+    }
+  }
+}
